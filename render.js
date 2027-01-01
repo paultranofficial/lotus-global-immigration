@@ -242,8 +242,11 @@
     h.push('<footer><div class="footer-main wrap"><a class="brand" href="#"><img src="' + esc(asset(R, c.site.logo)) + '" alt="Lotus Global Immigration" width="180" height="112"></a><p>' + H(c.footer.tagline) + '</p><a href="#main">' + u('backTop') + '</a></div>' +
       '<div class="footer-bottom wrap"><span>' + link(c.footer.copyright) + '</span><span>' + u('hotline') + ' <a href="tel:' + tel + '" style="color:inherit">' + esc(c.site.hotline) + '</a></span><span>' + link(c.footer.places) + '</span></div></footer>' +
       '<dialog id="detail-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="' + u('closeDialog') + '">×</button><p class="eyebrow" id="dialog-label"></p><h2 id="dialog-title"></h2><p id="dialog-description"></p><ul id="dialog-list"></ul><a class="button" href="#ket-noi" id="dialog-cta">' + link(c.dialog_cta) + '</a></dialog>');
+    // Nút Zalo nổi. Muốn mở số khác số Zalo của hotline thì khai site.chat_zalo trong content.json.
+    var chatZalo = esc(String(c.site.chat_zalo || c.site.zalo || c.site.hotline).replace(/\D/g, ''));
+    h.push('<a class="zalo-chat" href="https://zalo.me/' + chatZalo + '" target="_blank" rel="noopener" aria-label="' + (lang === 'en' ? 'Message us on Zalo (opens in a new tab)' : 'Nhắn Zalo cho Lotus (mở tab mới)') + '">Zalo</a>');
     h.push('<script type="application/json" id="lotus-data">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>');
-    h.push(['app-v3.js', 'layout-v2.js', 'layout-v4.js', 'lotus-form.js', 'languages.js', 'yoona-chat.js'].map(function (f) { return '<script src="' + R + f + '"></script>'; }).join('') + '</body></html>\n');
+    h.push(['app-v3.js', 'layout-v2.js', 'layout-v4.js', 'lotus-form.js', 'languages.js'].map(function (f) { return '<script src="' + R + f + '"></script>'; }).join('') + '</body></html>\n');
     return h.join('\n');
   }
 
@@ -263,7 +266,7 @@
   var POLICY_BODY = [
     '<p class="eyebrow">MINH BẠCH LÀ CAM KẾT CỦA LOTUS</p>',
     '<h1>Chính sách <em>bảo vệ dữ liệu cá nhân</em></h1>',
-    '<p class="updated">Cập nhật: 01/01/2027 · Phiên bản lotus-2026-09</p>',
+    '<p class="updated">Cập nhật: 29/09/2026 · Phiên bản lotus-2026-09</p>',
     '<p>Chính sách này giải thích Lotus Global Immigration ("Lotus", "chúng tôi") thu thập, sử dụng và bảo vệ thông tin cá nhân bạn gửi qua website lotusmigrate.com như thế nào, theo quy định pháp luật Việt Nam về bảo vệ dữ liệu cá nhân.</p>',
     '<h2>1. Ai xử lý dữ liệu của bạn</h2>',
     '<p>Lotus Global Immigration là thành viên trong hệ thống tư vấn OneStep. Thông tin bạn gửi được lưu trên hệ thống quản lý khách hàng (CRM) do CÔNG TY TNHH ĐẦU TƯ ONESTEP vận hành, để đội ngũ tư vấn Lotus liên hệ và chăm sóc bạn.</p>',
@@ -273,7 +276,6 @@
     '<h2>3. Chúng tôi dùng thông tin để làm gì</h2>',
     '<ul>\n<li>Liên hệ tư vấn theo yêu cầu của bạn, qua Zalo, điện thoại hoặc email.</li>\n<li>Phân công chuyên viên phù hợp và chuẩn bị nội dung trao đổi.</li>\n<li>Gửi thông tin về chương trình bạn quan tâm, chỉ khi bạn đồng ý nhận.</li>\n</ul>',
     '<p>Hệ thống có thể dùng công cụ trí tuệ nhân tạo để tóm tắt nhu cầu của bạn cho chuyên viên. Kết quả này chỉ dùng nội bộ, không thay thế trao đổi trực tiếp và không dùng để đưa ra quyết định về bạn.</p>',
-    '<p><b>Khung chat trên website:</b> tin nhắn của bạn do Yoona, trợ lý tự động dùng trí tuệ nhân tạo, đọc và trả lời; chuyên viên theo dõi và có thể trả lời thay. Nội dung chat được lưu trên CRM nói trên. Chi tiết xem tại <a href="https://crm.onestep.vn/thong-bao-du-lieu" target="_blank" rel="noopener">thông báo xử lý dữ liệu cá nhân</a>.</p>',
     '<h2>4. Chia sẻ thông tin</h2>',
     '<p>Chúng tôi không bán hay cho thuê thông tin của bạn. Thông tin chỉ được chia sẻ với đội ngũ tư vấn trong hệ thống Lotus – OneStep và các nhà cung cấp dịch vụ kỹ thuật (lưu trữ, gửi email, nhắn tin) cần thiết để vận hành, hoặc khi pháp luật yêu cầu. Trường hợp cần chia sẻ với trường học hay đối tác ở nước ngoài để xử lý hồ sơ, chúng tôi sẽ hỏi ý kiến bạn trước.</p>',
     '<h2>5. Lưu trữ và bảo mật</h2>',

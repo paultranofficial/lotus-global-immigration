@@ -6,3 +6,9 @@
 
 /* Hero copy sits inside the curved image edge. */
 .hero-visual .visual-top{left:18%;right:8%;top:44px}.hero-visual .visual-bottom p i{color:#ffd0e5;text-shadow:0 2px 12px #54243e66}@media(max-width:680px){.hero-visual .visual-top{left:20%;right:7%;top:40px;font-size:9px;letter-spacing:1.3px}}
+
+/* Nút Zalo nổi góc phải (nút Tắt chuyển động nằm góc trái) */
+.zalo-chat{position:fixed;right:16px;bottom:16px;z-index:12;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#c42569;color:#fff;font:600 15px/1 'Be Vietnam Pro',Arial,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(95,8,69,.3);transition:background .2s}
+.zalo-chat:hover{background:#5f0845}
+.zalo-chat:focus-visible{outline:2px solid #5f0845;outline-offset:3px}
+@media print{.zalo-chat{display:none}}
