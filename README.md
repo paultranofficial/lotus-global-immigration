@@ -31,6 +31,7 @@ Token là của riêng từng người, chỉ lưu trong trình duyệt, không 
 | `layout-v2.js` | Bộ lọc nghề nghiệp, nút tắt chuyển động, hiệu ứng hiện dần |
 | `layout-v4.js` | Thanh tiến độ cuộn, hiệu ứng thẻ |
 | `lotus-form.js` | Form tư vấn 4 bước, gửi về onestep-ai-crm |
+| `yoona-chat.js` | Nút chat Yoona, tải từ CRM (`crm.onestep.vn/embed/chat.js`) |
 | `languages.js` | Nút VI/EN (chuyển giữa `/` và `/en/`) |
 | `assets/` | Logo và ảnh; ảnh tải lên từ trang quản trị nằm trong `assets/uploads/` |
 
