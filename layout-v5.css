@@ -8,7 +8,15 @@
 .hero-visual .visual-top{left:18%;right:8%;top:44px}.hero-visual .visual-bottom p i{color:#ffd0e5;text-shadow:0 2px 12px #54243e66}@media(max-width:680px){.hero-visual .visual-top{left:20%;right:7%;top:40px;font-size:9px;letter-spacing:1.3px}}
 
 /* Nút Zalo nổi góc phải (nút Tắt chuyển động nằm góc trái) */
-.zalo-chat{position:fixed;right:16px;bottom:16px;z-index:12;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#c42569;color:#fff;font:600 15px/1 'Be Vietnam Pro',Arial,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(95,8,69,.3);transition:background .2s}
-.zalo-chat:hover{background:#5f0845}
-.zalo-chat:focus-visible{outline:2px solid #5f0845;outline-offset:3px}
+.zalo-chat{position:fixed;right:16px;bottom:16px;z-index:12;font-family:'Be Vietnam Pro',Arial,sans-serif}
+.zalo-fab{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#c42569;color:#fff;font-weight:600;font-size:15px;line-height:1;text-decoration:none;box-shadow:0 6px 20px rgba(95,8,69,.3);transition:background .2s}
+.zalo-fab:hover,.zalo-go:hover{background:#5f0845}
+.zalo-chat :focus-visible{outline:2px solid #5f0845;outline-offset:3px}
+.zalo-box{position:absolute;right:0;bottom:72px;width:min(320px,calc(100vw - 32px));padding:18px;border-radius:16px;background:#fff;color:#362936;border:1px solid #f0dfe7;box-shadow:0 12px 40px rgba(95,8,69,.22);font-size:14px;line-height:1.55}
+.zalo-box[hidden]{display:none}
+.zalo-box b{display:block;padding-right:32px;font:500 19px/1.3 'Playfair Display',Georgia,serif;color:#5f0845}
+.zalo-box p{margin:8px 0 0}
+.zalo-box .zalo-greet{padding:10px 12px;border-radius:12px;background:#fff0f6;user-select:all}
+.zalo-go{display:block;margin-top:14px;padding:12px;border-radius:30px;background:#c42569;color:#fff;text-align:center;font-weight:600;text-decoration:none}
+.zalo-close{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:none;color:#746774;font-size:22px;line-height:1;cursor:pointer}
 @media print{.zalo-chat{display:none}}

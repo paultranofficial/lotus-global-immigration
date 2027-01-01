@@ -242,11 +242,18 @@
     h.push('<footer><div class="footer-main wrap"><a class="brand" href="#"><img src="' + esc(asset(R, c.site.logo)) + '" alt="Lotus Global Immigration" width="180" height="112"></a><p>' + H(c.footer.tagline) + '</p><a href="#main">' + u('backTop') + '</a></div>' +
       '<div class="footer-bottom wrap"><span>' + link(c.footer.copyright) + '</span><span>' + u('hotline') + ' <a href="tel:' + tel + '" style="color:inherit">' + esc(c.site.hotline) + '</a></span><span>' + link(c.footer.places) + '</span></div></footer>' +
       '<dialog id="detail-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="' + u('closeDialog') + '">×</button><p class="eyebrow" id="dialog-label"></p><h2 id="dialog-title"></h2><p id="dialog-description"></p><ul id="dialog-list"></ul><a class="button" href="#ket-noi" id="dialog-cta">' + link(c.dialog_cta) + '</a></dialog>');
-    // Nút Zalo nổi. Muốn mở số khác số Zalo của hotline thì khai site.chat_zalo trong content.json.
-    var chatZalo = esc(String(c.site.chat_zalo || c.site.zalo || c.site.hotline).replace(/\D/g, ''));
-    h.push('<a class="zalo-chat" href="https://zalo.me/' + chatZalo + '" target="_blank" rel="noopener" aria-label="' + (lang === 'en' ? 'Message us on Zalo (opens in a new tab)' : 'Nhắn Zalo cho Lotus (mở tab mới)') + '">Zalo</a>');
+    // Nút Zalo nổi. Số ở site.chat_zalo (dùng chung với OneStep) nên lời chào phải có chữ "Lotus": CRM dựa vào đó để biết khách đến từ website này.
+    var chatZalo = esc(String(c.site.chat_zalo || c.site.zalo || c.site.hotline).replace(/\D/g, '')), en = lang === 'en';
+    var zHref = ' href="https://zalo.me/' + chatZalo + '" target="_blank" rel="noopener"';
+    h.push('<div class="zalo-chat"><div class="zalo-box" id="zalo-box" role="dialog" aria-labelledby="zalo-title" hidden>' +
+      '<button type="button" class="zalo-close" aria-label="' + (en ? 'Close' : 'Đóng') + '">×</button>' +
+      '<b id="zalo-title">' + (en ? 'Message Lotus on Zalo' : 'Nhắn Zalo cho Lotus') + '</b>' +
+      '<p>' + (en ? 'Copy this greeting, then paste it into the chat so we know you came from Lotus.' : 'Chép lời chào này rồi dán vào khung chat, để bên mình biết bạn đến từ Lotus.') + '</p>' +
+      '<p class="zalo-greet" id="zalo-greet">' + (en ? 'Hi Lotus, I found you on lotusmigrate.com and would like some advice.' : 'Chào Lotus, mình xem website lotusmigrate.com và muốn được tư vấn.') + '</p>' +
+      '<a class="zalo-go" id="zalo-go"' + zHref + '>' + (en ? 'Copy and open Zalo' : 'Chép và mở Zalo') + '</a></div>' +
+      '<a class="zalo-fab" id="zalo-fab"' + zHref + ' aria-controls="zalo-box" aria-expanded="false" aria-label="' + (en ? 'Message Lotus on Zalo' : 'Nhắn Zalo cho Lotus') + '">Zalo</a></div>');
     h.push('<script type="application/json" id="lotus-data">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>');
-    h.push(['app-v3.js', 'layout-v2.js', 'layout-v4.js', 'lotus-form.js', 'languages.js'].map(function (f) { return '<script src="' + R + f + '"></script>'; }).join('') + '</body></html>\n');
+    h.push(['app-v3.js', 'layout-v2.js', 'layout-v4.js', 'lotus-form.js', 'languages.js', 'zalo-chat.js'].map(function (f) { return '<script src="' + R + f + '"></script>'; }).join('') + '</body></html>\n');
     return h.join('\n');
   }
 
